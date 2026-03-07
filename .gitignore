@@ -12,6 +12,7 @@ backend/f1_cache/
 # Environment / secrets
 .env
 *.env
+backend/.env
 
 # Node
 frontend/node_modules/

@@ -33,7 +33,16 @@ export default function ChatSidebar({ telA, telB, chatHistory, setChatHistory, o
       const data = await res.json()
       let reply = ''
 
-      if (data.type === 'navigation') {
+      if (!res.ok) {
+        // Extract a readable message from FastAPI error responses
+        const detail = data.detail || JSON.stringify(data)
+        const clean = typeof detail === 'string' ? detail : JSON.stringify(detail)
+        if (clean.includes('credit balance is too low')) {
+          reply = '⚠ Anthropic API credits are too low. Add credits at console.anthropic.com/settings/billing.'
+        } else {
+          reply = `⚠ ${clean}`
+        }
+      } else if (data.type === 'navigation') {
         reply = data.message || 'Got it.'
         if (data.slot && (data.year || data.event || data.driver || data.session || data.lap !== undefined)) {
           onSlotUpdate(data.slot, data)
@@ -45,7 +54,7 @@ export default function ChatSidebar({ telA, telB, chatHistory, setChatHistory, o
       } else if (data.type === 'error') {
         reply = `⚠ ${data.message}`
       } else {
-        reply = JSON.stringify(data)
+        reply = `⚠ Unexpected response: ${JSON.stringify(data)}`
       }
 
       setChatHistory([...next, { role: 'assistant', content: reply }])
