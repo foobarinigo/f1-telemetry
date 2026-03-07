@@ -30,6 +30,9 @@ dependencies = [
     "numpy>=1.26.0",
 ]
 
+[tool.pytest.ini_options]
+testpaths = ["backend/tests"]
+
 [project.urls]
 Homepage = "https://github.com/foobarinigo/f1-telemetry"
 Repository = "https://github.com/foobarinigo/f1-telemetry"
