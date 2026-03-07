@@ -2,6 +2,8 @@
 
 Compare speed, throttle, brake, gear, and lap delta traces between any two Formula 1 laps — across drivers, years, and sessions. Includes an AI chat assistant powered by Claude for natural-language lap selection and telemetry analysis.
 
+![F1 Telemetry Comparator — speed, throttle, brake, and delta traces with AI chat](docs/screenshot.png)
+
 ## Features
 
 - Side-by-side telemetry comparison for any two laps from 2018 to the current season
