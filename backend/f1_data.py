@@ -24,14 +24,19 @@ def get_events(year: int) -> list:
     today = datetime.now().date()
     events = []
     for _, row in schedule.iterrows():
-        event_date = pd.Timestamp(row["EventDate"]).date()
-        if event_date <= today:
+        # Use Session1Date (FP1/first session) so events appear as soon as the weekend starts,
+        # not just after race day (EventDate is always Sunday)
+        try:
+            cutoff = pd.Timestamp(row["Session1Date"]).date()
+        except Exception:
+            cutoff = pd.Timestamp(row["EventDate"]).date()
+        if cutoff <= today:
             events.append(
                 {
                     "round": int(row["RoundNumber"]),
                     "name": row["EventName"],
                     "country": row["Country"],
-                    "date": str(event_date),
+                    "date": str(pd.Timestamp(row["EventDate"]).date()),
                     "location": str(row.get("Location", "")),
                 }
             )
